@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if session.user_id %}
+        <p><strong>Welcome, {{ session.username }}!</strong></p>
+        {% if session.is_admin %}
+            <p class="success">Admin privileges active</p>
+        {% endif %}
+    {% else %}
+        <p>Please <a href="{{ url_for('login') }}">login</a> or <a href="{{ url_for('register') }}">register</a> to continue.</p>
+    {% endif %}
+    
+    <div class="warning">
+        <h3>🔒 Security Features Implemented:</h3>
+        <ul>
+            <li>Parameterized queries (SQL injection prevention)</li>
+            <li>HTML escaping (XSS prevention)</li>
+            <li>CSRF token protection</li>
+            <li>Proper access control (IDOR prevention)</li>
+            <li>Secure password hashing (bcrypt)</li>
+            <li>Session security and timeouts</li>
+            <li>Rate limiting and account lockout</li>
+            <li>Input validation and sanitization</li>
+        </ul>
+    </div>
+{% endblock %}

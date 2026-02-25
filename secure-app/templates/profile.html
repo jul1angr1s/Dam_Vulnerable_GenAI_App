@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Profile - Secure App{% endblock %}
+{% block header %}User Profile{% endblock %}
+{% block content %}
+    <p><strong>Username:</strong> {{ user[0] }}</p>
+    <p><strong>Email:</strong> {{ user[1] }}</p>
+    
+    <h3>Profile Information</h3>
+    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; background: #f9f9f9;">
+        {{ user[2]|e if user[2] else 'No profile information' }}
+    </div>
+    
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <p><label for="profile">Update Profile:</label></p>
+        <textarea id="profile" name="profile" rows="4" cols="50" maxlength="1000">{{ user[2] if user[2] else '' }}</textarea><br><br>
+        <button type="submit">Update Profile</button>
+    </form>
+    
+    <div class="warning">
+        <strong>Security Note:</strong> All user input is validated and escaped to prevent XSS attacks.
+        CSRF tokens protect against cross-site request forgery.
+    </div>
+{% endblock %}

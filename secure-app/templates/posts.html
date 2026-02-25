@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Posts - Secure App{% endblock %}
+{% block header %}Posts{% endblock %}
+{% block content %}
+    {% for post in posts %}
+        <div style="border: 1px solid #ccc; margin: 10px 0; padding: 15px; border-radius: 4px;">
+            <h4>{{ post[1]|e }} (by {{ post[3]|e }}){% if post[4] %} <span style="color: red;">[PRIVATE]</span>{% endif %}</h4>
+            <p>{{ post[2]|e }}</p>
+            <small><a href="{{ url_for('view_post', post_id=post[0]) }}">View Details</a></small>
+        </div>
+    {% else %}
+        <p>No posts available.</p>
+    {% endfor %}
+    
+    <div class="warning">
+        <strong>Access Control:</strong> You can only see public posts and your own private posts.
+        Admins can see all posts.
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database files (generated at runtime)
+*.db
+
+# OS files
+.DS_Store
+
+# Log files
+*.log
+
+# Editor backup files
+*.save
+
+# Runtime data
+sqli_demo_results.json

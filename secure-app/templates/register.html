@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Register - Secure App{% endblock %}
+{% block header %}Register{% endblock %}
+{% block content %}
+    <form method="post">
+        <p>
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required maxlength="50">
+        </p>
+        <p>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+            <label for="password">Password (min 8 characters):</label><br>
+            <input type="password" id="password" name="password" required minlength="8">
+        </p>
+        <p><button type="submit">Register</button></p>
+    </form>
+    
+    <p><a href="{{ url_for('login') }}">Already have an account? Login here</a></p>
+{% endblock %}
