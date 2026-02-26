@@ -1,0 +1,16 @@
+{
+  "name": "cybersec-webapp-demo",
+  "version": "1.0.0",
+  "description": "Security tests for CyberSec Bank vulnerable and secure apps",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:security": "playwright test tests/login-form-security.spec.ts",
+    "test:secure": "BASE_URL=http://127.0.0.1:5001 playwright test tests/login-form-security-secure.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
